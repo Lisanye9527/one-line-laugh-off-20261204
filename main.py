@@ -9,6 +9,10 @@ import os
 
 LINE = "My smart fridge judged my diet, so I unplugged it and ate the witness."
 
+# Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
+# not only white space. Fail loudly here rather than ship an invalid entry.
+assert 1 <= len(LINE) <= 200 and LINE.strip(), "entry violates the 1-200 char gate"
+
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
