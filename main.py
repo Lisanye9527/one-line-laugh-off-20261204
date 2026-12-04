@@ -20,6 +20,9 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+    # Read back and confirm what landed on disk is byte-identical.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        assert f.read() == LINE, "entry.txt does not match the entry line"
 
 
 if __name__ == "__main__":
